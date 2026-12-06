@@ -2,7 +2,7 @@
 
 | | |
 |-|-|
-| **Time** | 90-105 min |
+| **Time** | 75-90 min |
 | **Cost** | free on a local cluster |
 | **You need** | Docker, kubectl, git, curl, Python 3 and a local Kubernetes cluster (kind, OrbStack or Docker Desktop) running |
 
@@ -10,7 +10,7 @@
 
 1. **Fork** this repository to your own GitHub account (button at the top right).
 2. Clone **your fork** in your Ubuntu environment (WSL on Windows, your OrbStack machine on Mac).
-3. Read the lab below (the same text is in [`LAB.md`](LAB.md)) and follow the mission.
+3. Read the lab below (the same text is in [`LAB.md`](LAB.md)) and follow the mission. A word in angle brackets in a command, like `<handle>` or `<id>`, is a placeholder: replace it, brackets included, with your own value.
 4. Answer the questions in [`SUBMISSION.md`](SUBMISSION.md). Where a question asks for output, paste it in a code block. No screenshots needed.
 5. Commit and push. Open the **Actions** tab of your fork (click *I understand my workflows, go ahead and enable them* the first time). The **Lab check** shows what is still missing.
 6. When the check is green, **submit the URL of your fork** in the course platform.
@@ -22,7 +22,7 @@
 
 ## 🎬 The situation
 
-<p align="center"><img src="assets/gifs/situation.gif" width="300" alt="A grid of six pods where two are in CrashLoop, then the probe path is fixed and all six turn Running"></p>
+<p align="center"><img src="assets/gifs/situation.gif?v=376071f0" width="300" alt="A grid of six pods where two are in CrashLoop, then the probe path is fixed and all six turn Running"></p>
 
 ```text
 CASE FILE 2291 - "The Saturday Queue"
@@ -45,7 +45,7 @@ Real incidents are rarely one thing. They are several small, unrelated mistakes 
 > - Get an order through the gateway when everything is repaired
 > - Tear down and prove it
 
-**Time:** 90-105 min | **Cost:** free on a local cluster | **You need:** Docker, `kubectl`, git, curl, Python 3 and a local Kubernetes cluster running (kind, OrbStack or Docker Desktop with Kubernetes enabled). Check with `kubectl get nodes`.
+**Time:** 75-90 min | **Cost:** free on a local cluster | **You need:** Docker, `kubectl`, git, curl, Python 3 and a local Kubernetes cluster running (kind, OrbStack or Docker Desktop with Kubernetes enabled). Check with `kubectl get nodes`.
 
 <p align="center"><img src="assets/divider.svg" alt="" width="100%"></p>
 
@@ -64,7 +64,7 @@ kubectl get pods -n beanie-broken
 
 ## Standing procedure: five questions, always in this order
 
-<p align="center"><img src="assets/gifs/recon.gif" width="640" alt="Terminal recording: the broken namespace with pods in ErrImagePull, CrashLoopBackOff and Pending, and the events explaining failed probes"></p>
+<p align="center"><img src="assets/gifs/recon.gif?v=e1d906dd" width="640" alt="Terminal recording: the broken namespace with pods in ErrImagePull, CrashLoopBackOff and Pending, and the events explaining failed probes"></p>
 
 Always the same five questions, in this order:
 
@@ -91,6 +91,22 @@ Work through the exhibits in any order. For each one, record in `DIAGNOSIS.md` (
 | 4 | `gateway` | `Running`, but `0/1`, forever | `describe pod`: the readiness probe's failure message |
 | 5 | `notifications` | the pods are fine, but nobody can reach the Service | `get endpoints`, then compare the Service selector with the pod labels |
 | 6 | `reporter` | restarts every few seconds | `describe pod`: `Last State`, `Reason`, `Exit Code` |
+
+<details>
+<summary>Stuck on an exhibit? Show a nudge for each (not the answer)</summary>
+
+Try the command in the table first. If you read the line and still do not see it, these point at the spot without telling you the fix:
+
+1. **menu**: compare the image in `fixed/menu.yaml` with the one in `.image`, one character at a time. Some characters look alike.
+2. **payments**: the Events say how much CPU the pod asks for and what the node has. Compare the number and its **unit** with what the other services ask for.
+3. **orders**: the log says which service name the process was given. Compare it with the other Deployments' `args`.
+4. **gateway**: the probe event shows the path and the status code it got. Which path do the other services use for readiness?
+5. **notifications**: `kubectl get endpoints notifications -n beanie-broken` is empty. Put `kubectl get pods --show-labels` next to `kubectl get svc notifications -o yaml` and compare the selector with the label, letter by letter.
+6. **reporter**: `Last State: Terminated, Reason: OOMKilled`. The container used more memory than its limit. What does it actually need, and where is the limit set?
+
+For `DIAGNOSIS.md`, one short entry per fault is enough, for example: *command:* `kubectl describe pod menu-xxxx -n beanie-broken`; *line:* the `Failed to pull image` event; *fix:* what you changed in which file.
+
+</details>
 
 Repair each in `fixed/<file>.yaml` and apply it:
 
@@ -122,7 +138,7 @@ A paid order means the gateway reached orders, orders reached menu, payments and
 
 ## Verdict - Prove it
 
-<p align="center"><img src="assets/gifs/verify.gif" width="640" alt="Terminal recording: verify.sh ending with ALL CHECKS PASSED 11 of 11"></p>
+<p align="center"><img src="assets/gifs/verify.gif?v=665b0e9b" width="640" alt="Terminal recording: verify.sh ending with ALL CHECKS PASSED 11 of 11"></p>
 
 ```bash
 ./verify.sh
@@ -145,7 +161,7 @@ It inspects each fault in the cluster, waits for the repaired pods, places an or
 <!-- teardown:start (generated by labs.py, do not edit) -->
 ## Tear down (mandatory)
 
-<p align="center"><img src="assets/gifs/teardown.gif" width="640" alt="Terminal recording: teardown.sh then verify-teardown.sh ending with TEARDOWN VERIFIED 3 of 3"></p>
+<p align="center"><img src="assets/gifs/teardown.gif?v=1359cc49" width="640" alt="Terminal recording: teardown.sh then verify-teardown.sh ending with TEARDOWN VERIFIED 3 of 3"></p>
 
 Resources left behind cost money, keep doors open and pollute the next lab. Removing what you created is part of the job, so it is part of the submission: **you must prove it is gone**.
 
