@@ -35,6 +35,8 @@ Fork this repository, clone your fork and run:
 kubectl get pods -n beanie-broken
 ```
 
+Run it **without** `sudo`.
+
 `setup.sh` builds the Beanie image, then renders the manifests of `broken/` into `fixed/` and applies them. The files in `fixed/` are the **broken** ones, on purpose; you repair them there and commit the repairs. Keep `kubectl get pods -n beanie-broken -w` open in a second terminal.
 
 ---
