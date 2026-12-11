@@ -6,6 +6,9 @@
 | **Cost** | free on a local cluster |
 | **You need** | Docker, kubectl, git, curl, Python 3 and a local Kubernetes cluster (kind, OrbStack or Docker Desktop) running |
 
+> [!TIP]
+> **Read this the day before:** [`before.pdf`](before.pdf) is one page with the problem, the steps, the key ideas and the traps of this lab. It takes five minutes.
+
 ## How this lab works
 
 1. **Fork** this repository to your own GitHub account (button at the top right).
@@ -22,7 +25,7 @@
 
 ## 🎬 The situation
 
-<p align="center"><img src="assets/gifs/situation.gif?v=376071f0" width="300" alt="A grid of six pods where two are in CrashLoop, then the probe path is fixed and all six turn Running"></p>
+<p align="center"><img src="assets/gifs/situation.gif?v=75f4f9e1" width="300" alt="A grid of six pods where two are in CrashLoop, then the probe path is fixed and all six turn Running"></p>
 
 ```text
 CASE FILE 2291 - "The Saturday Queue"
